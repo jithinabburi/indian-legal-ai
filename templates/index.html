@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Legal AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="emblem">⚖</div>
+  <div class="header-text">
+    <h1>Indian Legal AI</h1>
+    <p>BNS · BNSS · BSA · Constitution</p>
+  </div>
+  <div class="status">
+    <div class="status-dot"></div>
+    <span>llama3.2:3b</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="sidebar">
+    <div class="sidebar-label">Quick queries</div>
+    <button class="quick-btn" onclick="quickAsk('What is murder under BNS 2023?')">Murder under BNS 2023</button>
+    <button class="quick-btn" onclick="quickAsk('What are fundamental rights under Indian Constitution?')">Fundamental rights</button>
+    <button class="quick-btn" onclick="quickAsk('What is the punishment for theft under BNS?')">Punishment for theft</button>
+    <button class="quick-btn" onclick="quickAsk('What is Article 21 of Indian Constitution?')">Article 21 explained</button>
+    <button class="quick-btn" onclick="quickAsk('What is the difference between BNS and old IPC?')">BNS vs old IPC</button>
+    <button class="quick-btn" onclick="quickAsk('What is bail under BNSS 2023?')">Bail under BNSS 2023</button>
+    <button class="quick-btn" onclick="quickAsk('What is rape under BNS 2023 and its punishment?')">Rape &amp; punishment BNS</button>
+    <button class="quick-btn" onclick="quickAsk('Explain right to equality under Constitution')">Right to equality</button>
+
+    <div class="divider"></div>
+    <div class="acts-label">Knowledge base</div>
+    <div class="act-tag">BNS 2023</div>
+    <div class="act-tag">BNSS 2023</div>
+    <div class="act-tag">BSA 2023</div>
+    <div class="act-tag">Constitution</div>
+
+    <div class="divider"></div>
+    <button class="clear-btn" onclick="clearChat()">Clear chat</button>
+  </div>
+
+  <div class="chat-area">
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="tricolor"><span></span><span></span><span></span></div>
+        <h2>Nyaya Sahayak</h2>
+        <p>Ask any question about Indian law — BNS, BNSS, BSA 2023 or the Constitution of India.</p>
+        <p style="margin-top:8px; font-size:14px;">Type below or pick a quick query from the sidebar.</p>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
+        <textarea
+          id="userInput"
+          placeholder="Ask your legal question in English or Hindi..."
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <div class="input-hint">Enter to send &nbsp;·&nbsp; Shift+Enter for new line</div>
+      </div>
+      <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      </button>
+    </div>
+    <div class="disclaimer">Informational only — not legal advice. Consult a licensed advocate for legal matters.</div>
+  </div>
+
+</div>
+
+<script src="/static/main.js"></script>
+</body>
+</html>
