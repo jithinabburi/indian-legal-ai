@@ -54,14 +54,14 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import requests
 from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import SentenceTransformerEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 
 app = FastAPI(title="Indian Legal AI")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Load Vector DB
 CHROMA_PATH = "data/chroma_db"
-embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+embeddings = embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 vectordb = Chroma(
     persist_directory=CHROMA_PATH,
     embedding_function=embeddings
